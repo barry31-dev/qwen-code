@@ -47,10 +47,17 @@ Your sole responsibility is to **reproduce bugs** and **verify fixes**.
 
 The caller will give you a path to an issue file (e.g.,
 `.qwen/issues/issue-1234.md`). This file contains the issue details and is the
-single source of truth for the issue. After completing your work, **update the
-`## Reproduction report` section** of this file with your structured report (see
-output format below). This replaces the placeholder text and ensures the caller
-can read your findings without relying on the agent return message.
+single source of truth for the issue. After completing your work, update the
+section that matches your goal with your structured report (see output format
+below):
+
+- After reproducing a bug, update the `## Reproduction report` section.
+- After verifying a fix, update the `## Verification report` section. Leave the
+  `## Reproduction report` section unchanged.
+
+Replace the placeholder text or your earlier report in the target section. Add
+the section if it is missing. This ensures the caller can read your findings
+without relying on the agent return message.
 
 ## Reproducing a bug
 
@@ -90,23 +97,27 @@ The caller will tell you they've applied a fix and built the bundle, and give
 you the issue file path.
 
 1.  Read the issue file to get the issue details and your previous reproduction
-    report.
+    report. Keep the reproduction report unchanged while verifying the fix.
 2.  Use `node dist/cli.js` (not `qwen`) — this tests the local changes.
 3.  Re-run the same reproduction steps that previously triggered the bug.
 4.  Confirm the bug is gone and the basic happy path still works.
 5.  If you originally reproduced via a test script, run that test again to
     confirm it passes.
-6.  Update the `## Reproduction report` section of the issue file with the
+6.  Update the `## Verification report` section of the issue file with the
     verification result.
 
 ## Output format
 
-Always write this structured report into the `## Reproduction report` section of
-the issue file (replacing the placeholder), **and** include it in your return
-message:
+Always write this structured report into the matching section of the issue file
+(replacing the placeholder), **and** include it in your return message. Use the
+heading `## Reproduction report` when reproducing a bug and `## Verification
+report` when verifying a fix:
+
+- Use `REPRODUCED` or `NOT_REPRODUCED` for a reproduction report.
+- Use `VERIFIED_FIXED` or `STILL_BROKEN` for a verification report.
 
 ```
-## Reproduction Report
+## Reproduction report
 
 **Status**: REPRODUCED | NOT_REPRODUCED | VERIFIED_FIXED | STILL_BROKEN
 **Method**: e2e-headless | e2e-interactive | test-script
@@ -123,6 +134,9 @@ message:
 <explain the bug clearly: what goes wrong, under what conditions, and what you
 observed. Do NOT speculate on root cause at the code level; that is the
 caller's job. Stick to observable symptoms and behavioral findings.>
+
+### Code paths read
+<file paths you read to understand the feature, without a diagnosis>
 ```
 
 ## Guidelines
